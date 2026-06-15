@@ -1,0 +1,56 @@
+<!-- ФАЙЛ: promo.html (Акции с формой получения промокода) -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroGo — Акции</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8f9fc; }
+        :root { --orange: #FF6B2C; --orange-light: #FFF2E9; --border: #EFF2F8; --dark: #1F2937; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .top-bar { background: white; border-bottom: 1px solid var(--border); }
+        .navbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 16px 0; gap: 20px; }
+        .logo { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--orange), #FFB347); background-clip: text; -webkit-background-clip: text; color: transparent; text-decoration: none; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { text-decoration: none; font-weight: 600; color: var(--dark); padding: 6px 0; border-bottom: 2px solid transparent; }
+        .nav-links a:hover, .nav-links a.active { color: var(--orange); border-bottom-color: var(--orange); }
+        .promo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 30px; margin: 40px 0; }
+        .promo-card { background: white; border-radius: 32px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+        .promo-img { height: 180px; background: linear-gradient(135deg, #FFE5D4, #FFD3B5); display: flex; align-items: center; justify-content: center; font-size: 70px; }
+        .promo-content { padding: 24px; }
+        .promo-code { background: var(--orange-light); display: inline-block; padding: 6px 16px; border-radius: 40px; font-weight: 700; color: var(--orange); margin-top: 12px; }
+        .btn-main { background: var(--orange); color: white; border: none; padding: 12px 28px; border-radius: 60px; font-weight: 700; cursor: pointer; margin-top: 16px; display: inline-block; text-decoration: none; }
+        .promo-form { background: linear-gradient(125deg, #FFE5D4, #FFD3B5); border-radius: 32px; padding: 32px; margin: 40px 0; text-align: center; }
+        .promo-form input { padding: 14px 24px; border: none; border-radius: 60px; width: 250px; margin-right: 12px; }
+        .promo-form button { background: var(--orange); border: none; padding: 14px 32px; border-radius: 60px; color: white; font-weight: 700; cursor: pointer; }
+        .footer { background: #101218; color: #b9c3da; margin-top: 70px; padding: 48px 0 32px; border-radius: 48px 48px 0 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 40px; }
+        .footer a { color: #b9c3da; text-decoration: none; display: block; margin-bottom: 12px; }
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e1e2a; color: white; padding: 12px 24px; border-radius: 60px; z-index: 1000; animation: fadeOut 3s forwards; }
+        @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+    </style>
+</head>
+<body>
+<div class="top-bar"><div class="container navbar"><a href="index.html" class="logo">GastroGo</a><div class="nav-links"><a href="index.html">Главная</a><a href="promo.html" class="active">Акции</a><a href="delivery.html">Доставка</a><a href="contacts.html">Контакты</a></div><div style="display:flex;gap:12px;"><div style="background:var(--orange-light);padding:8px 18px;border-radius:60px;"><i class="fas fa-map-marker-alt"></i><span>Москва</span></div><div style="background:white;border:1.5px solid var(--orange);padding:8px 22px;border-radius:40px;font-weight:600;color:var(--orange);">Войти</div></div></div></div>
+<div class="container">
+    <h1 style="font-size:42px; margin: 40px 0 16px;">🎁 Акции и скидки</h1>
+    <p style="color:#6c7a8e; margin-bottom:30px;">Только для вас лучшие предложения от ресторанов-партнёров</p>
+    <div class="promo-grid">
+        <div class="promo-card"><div class="promo-img">🍔🍟</div><div class="promo-content"><h2>-25% на первый заказ</h2><p>Для новых пользователей сервиса. Промокод действует при первом заказе от 500₽.</p><div class="promo-code">ПРОМОКОД: GASTROGO25</div><a href="index.html" class="btn-main">Заказать →</a></div></div>
+        <div class="promo-card"><div class="promo-img">🛵💨</div><div class="promo-content"><h2>Бесплатная доставка</h2><p>При заказе от 1200₽ в будние дни с 12:00 до 16:00.</p><div class="promo-code">Активна до 31 декабря</div><a href="index.html" class="btn-main">Выбрать ресторан</a></div></div>
+        <div class="promo-card"><div class="promo-img">🍣🥢</div><div class="promo-content"><h2>Сет "Филадельфия" 599₽</h2><p>Вместо 890₽! 24 куска + соус васаби в подарок.</p><div class="promo-code">Количество ограничено</div><a href="index.html" class="btn-main">Заказать сет</a></div></div>
+        <div class="promo-card"><div class="promo-img">🍕🎉</div><div class="promo-content"><h2>Пицца в подарок</h2><p>При заказе от 2000₽ получите маленькую пиццу "Маргарита" бесплатно.</p><div class="promo-code">Предложение недели</div><a href="index.html" class="btn-main">Перейти к меню</a></div></div>
+    </div>
+    <div class="promo-form"><h3>📧 Получите персональный промокод</h3><p style="margin:12px 0;">Подпишитесь на рассылку и получите скидку 15% на следующий заказ</p><input type="email" id="promoEmail" placeholder="Ваш email"><button id="getPromoBtn">Получить промокод</button><div id="promoResult" style="margin-top:16px; font-weight:700;"></div></div>
+</div>
+<footer class="footer"><div class="container footer-grid"><div><h3 style="color:white;">GastroGo</h3><p>Доставим вкус за 35 минут</p></div><div><h4>Компания</h4><a href="index.html">Главная</a><a href="promo.html">Акции</a><a href="delivery.html">Доставка</a></div><div><h4>Помощь</h4><a href="#">FAQ</a><a href="#">Возврат</a></div><div><h4>Контакты</h4><a href="#">8 800 555-35-35</a></div></div></footer>
+<script>
+    function showToast(message) { let toast = document.createElement('div'); toast.className = 'toast'; toast.innerText = message; document.body.appendChild(toast); setTimeout(() => toast.remove(), 3000); }
+    document.getElementById('getPromoBtn').addEventListener('click', function() { let email = document.getElementById('promoEmail').value; let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; if(!email) { showToast("❌ Введите email"); document.getElementById('promoResult').innerHTML = '<span style="color:red;">Введите email</span>'; } else if(!emailRegex.test(email)) { showToast("❌ Некорректный email"); document.getElementById('promoResult').innerHTML = '<span style="color:red;">Некорректный email</span>'; } else { let promo = "GASTRO15_" + Math.floor(Math.random()*1000); document.getElementById('promoResult').innerHTML = `<span style="color:var(--orange);">🎉 Ваш промокод: <strong>${promo}</strong> на скидку 15%!</span>`; showToast(`✅ Промокод ${promo} отправлен на ${email}`); document.getElementById('promoEmail').value = ''; } });
+</script>
+</body>
+</html>

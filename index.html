@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- ФАЙЛ: index.html (Главная страница с корзиной и формой подписки) -->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroGo — Доставка еды</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f8f9fc; color: #1a1a2e; }
+        :root { --orange: #FF6B2C; --orange-light: #FFF2E9; --border: #EFF2F8; --dark: #1F2937; --shadow: 0 12px 30px rgba(0,0,0,0.05); }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .top-bar { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .navbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 16px 0; gap: 20px; }
+        .logo { font-size: 28px; font-weight: 800; background: linear-gradient(135deg, var(--orange), #FFB347); background-clip: text; -webkit-background-clip: text; color: transparent; text-decoration: none; }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { text-decoration: none; font-weight: 600; color: var(--dark); padding: 6px 0; border-bottom: 2px solid transparent; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--orange); border-bottom-color: var(--orange); }
+        .address-block { display: flex; align-items: center; gap: 8px; background: var(--orange-light); padding: 8px 18px; border-radius: 60px; font-size: 14px; cursor: pointer; }
+        .login-btn { background: white; border: 1.5px solid var(--orange); padding: 8px 22px; border-radius: 40px; font-weight: 600; color: var(--orange); cursor: pointer; transition: 0.2s; }
+        .login-btn:hover { background: var(--orange); color: white; }
+        .hero { margin: 32px 0 28px; }
+        .search-wrapper { background: white; border-radius: 80px; display: flex; align-items: center; padding: 6px 6px 6px 26px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+        .search-input { flex: 1; border: none; padding: 16px 14px; font-size: 16px; outline: none; background: transparent; }
+        .search-btn { background: var(--orange); border: none; padding: 12px 32px; border-radius: 60px; color: white; font-weight: 700; cursor: pointer; }
+        .categories { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 24px; }
+        .cat-item { background: white; border: 1px solid var(--border); border-radius: 60px; padding: 10px 24px; font-weight: 500; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .cat-item i { margin-right: 8px; color: var(--orange); }
+        .cat-item.active, .cat-item:hover { background: var(--orange); color: white; border-color: var(--orange); }
+        .section-header { display: flex; justify-content: space-between; align-items: baseline; margin: 40px 0 20px; }
+        .section-header h2 { font-size: 26px; font-weight: 800; }
+        .carousel { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 12px; }
+        .promo-slide { flex: 0 0 340px; background: linear-gradient(125deg, #FFF0E6, #FFE0D0); border-radius: 32px; padding: 22px 24px; display: flex; justify-content: space-between; }
+        .resto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; margin: 20px 0 40px; }
+        .card { background: white; border-radius: 28px; overflow: hidden; transition: 0.25s; box-shadow: 0 6px 14px rgba(0,0,0,0.02); border: 1px solid #f0f2f6; }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 24px 36px -12px rgba(0,0,0,0.12); }
+        .card-img { height: 170px; background-size: cover; background-position: center; }
+        .card-info { padding: 18px; }
+        .card-title { font-weight: 800; font-size: 18px; }
+        .rating { background: #FFF0E6; border-radius: 30px; padding: 4px 10px; font-size: 13px; font-weight: 700; color: var(--orange); }
+        .meta { display: flex; gap: 16px; margin: 12px 0; font-size: 13px; color: #6c7a8e; }
+        .btn-cart { width: 100%; background: var(--orange); border: none; padding: 12px; border-radius: 60px; font-weight: 700; color: white; margin-top: 12px; cursor: pointer; }
+        .cart-fixed { position: fixed; bottom: 24px; right: 24px; width: 360px; background: white; border-radius: 32px; box-shadow: 0 25px 45px rgba(0,0,0,0.2); z-index: 200; }
+        .cart-head { background: var(--orange); padding: 16px 20px; border-radius: 32px 32px 0 0; color: white; font-weight: 800; display: flex; justify-content: space-between; }
+        .cart-list { max-height: 260px; overflow-y: auto; padding: 12px; }
+        .cart-total { padding: 14px 20px; border-top: 1px solid #eee; font-weight: 700; display: flex; justify-content: space-between; }
+        .order-btn { background: var(--dark); margin: 12px 20px 20px; width: calc(100% - 40px); padding: 14px; border-radius: 80px; color: white; font-weight: bold; border: none; cursor: pointer; }
+        .subscribe-form { display: flex; gap: 12px; margin-top: 16px; }
+        .subscribe-form input { flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 60px; }
+        .subscribe-form button { background: var(--orange); border: none; padding: 12px 24px; border-radius: 60px; color: white; font-weight: 600; cursor: pointer; }
+        .footer { background: #101218; color: #b9c3da; margin-top: 70px; padding: 48px 0 32px; border-radius: 48px 48px 0 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 40px; }
+        .footer a { color: #b9c3da; text-decoration: none; display: block; margin-bottom: 12px; }
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #1e1e2a; color: white; padding: 12px 24px; border-radius: 60px; z-index: 1000; animation: fadeOut 3s forwards; }
+        @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+        @media (max-width: 700px) { .cart-fixed { width: 290px; } .nav-links { gap: 18px; } }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <div class="container navbar">
+        <a href="index.html" class="logo">GastroGo</a>
+        <div class="nav-links">
+            <a href="index.html" class="active">Главная</a>
+            <a href="promo.html">Акции</a>
+            <a href="delivery.html">Доставка</a>
+            <a href="contacts.html">Контакты</a>
+        </div>
+        <div style="display: flex; gap: 12px;">
+            <div class="address-block" id="addressBlock"><i class="fas fa-map-marker-alt"></i><span id="addressDisplay">Москва, Тверская 16</span></div>
+            <div class="login-btn" id="loginBtn"><i class="far fa-user"></i> Войти</div>
+        </div>
+    </div>
+</div>
+<main class="container">
+    <div class="hero">
+        <div class="search-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск блюда или ресторана...">
+            <button class="search-btn" id="searchBtn">Найти</button>
+        </div>
+        <div class="categories" id="categoryList">
+            <div class="cat-item active" data-cat="all"><i class="fas fa-star"></i> Все</div>
+            <div class="cat-item" data-cat="Скидки и новинки"><i class="fas fa-tag"></i> Скидки и новинки</div>
+            <div class="cat-item" data-cat="Горячее"><i class="fas fa-fire"></i> Горячее — готовим для вас</div>
+            <div class="cat-item" data-cat="Готовая еда"><i class="fas fa-utensils"></i> Вся готовая еда</div>
+            <div class="cat-item" data-cat="Осознанное питание"><i class="fas fa-leaf"></i> Осознанное питание</div>
+            <div class="cat-item" data-cat="Основное меню"><i class="fas fa-burger"></i> Основное меню</div>
+            <div class="cat-item" data-cat="Особенное"><i class="fas fa-gem"></i> Кое-что особенное</div>
+            <div class="cat-item" data-cat="Поможем выбрать"><i class="fas fa-question-circle"></i> Помогаем выбрать</div>
+        </div>
+    </div>
+    <div class="section-header"><h2>🔥 Горячие предложения</h2><span style="color: var(--orange);">все акции →</span></div>
+    <div class="carousel">
+        <div class="promo-slide"><div><h3>-25%</h3><p>Первый заказ</p><strong>GASTRO25</strong></div><div style="font-size:48px;">🍕</div></div>
+        <div class="promo-slide"><div><h3>Бесплатно</h3><p>Доставка от 1200₽</p></div><div style="font-size:48px;">🛵</div></div>
+        <div class="promo-slide"><div><h3>Суши-сет</h3><p>3 ролла + васаби</p><strong>499₽</strong></div><div style="font-size:48px;">🍣</div></div>
+        <div class="promo-slide"><div><h3>Комбо обед</h3><p>Бургер+картошка+кола</p><strong>349₽</strong></div><div style="font-size:48px;">🍔</div></div>
+    </div>
+    <div class="section-header"><h2>🏆 Рестораны рядом с вами</h2></div>
+    <div class="resto-grid" id="restoGrid"></div>
+</main>
+<div class="cart-fixed" id="cartPanel">
+    <div class="cart-head"><span><i class="fas fa-shopping-basket"></i> Корзина</span><span id="cartQtyBadge">0</span></div>
+    <div id="cartItemsList" class="cart-list" style="text-align:center; color:#8f9bb3;">Корзина пуста</div>
+    <div class="cart-total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+    <div class="cart-total" style="border-top:none;"><span>Доставка</span><span>99 ₽</span></div>
+    <button class="order-btn" id="orderBtn">Оформить заказ</button>
+</div>
+<footer class="footer">
+    <div class="container footer-grid">
+        <div><h3 style="color:white;">GastroGo</h3><p>Доставим вкус за 35 минут</p><div><i class="fab fa-instagram"></i> <i class="fab fa-telegram"></i> <i class="fab fa-vk"></i></div>
+        <div class="subscribe-form" id="subscribeFormContainer"><input type="email" id="subscribeEmail" placeholder="Email для скидок"><button id="subscribeBtn">Подписаться</button></div></div>
+        <div><h4>Компания</h4><a href="index.html">Главная</a><a href="promo.html">Акции</a><a href="delivery.html">Доставка</a><a href="contacts.html">Контакты</a></div>
+        <div><h4>Помощь</h4><a href="#">FAQ</a><a href="#">Возврат</a></div>
+        <div><h4>Контакты</h4><a href="#">8 800 555-35-35</a><a href="#">support@gastrogo.ru</a></div>
+    </div>
+</footer>
+<script>
+    function showToast(message) { let toast = document.createElement('div'); toast.className = 'toast'; toast.innerText = message; document.body.appendChild(toast); setTimeout(() => toast.remove(), 3000); }
+    const restaurants = [
+        { id:1, name:"BurgerBro", avg:"520₽", time:"25-35мин", rating:4.7, img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=200&fit=crop", tags:"Горячее,Основное меню" },
+        { id:2, name:"Суши Мастер", avg:"890₽", time:"30-40мин", rating:4.9, img:"https://images.unsplash.com/photo-1553621042-f6e147245754?w=400&h=200&fit=crop", tags:"Скидки и новинки,Готовая еда" },
+        { id:3, name:"Green Kitchen", avg:"640₽", time:"20-30мин", rating:4.8, img:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=200&fit=crop", tags:"Осознанное питание,Поможем выбрать" },
+        { id:4, name:"Wok Street", avg:"570₽", time:"30мин", rating:4.5, img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=200&fit=crop", tags:"Готовая еда,Горячее" },
+        { id:5, name:"Pasta Paradiso", avg:"750₽", time:"35мин", rating:4.6, img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400&h=200&fit=crop", tags:"Основное меню,Особенное" },
+        { id:6, name:"Vegan Days", avg:"610₽", time:"25мин", rating:4.9, img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=200&fit=crop", tags:"Осознанное питание,Поможем выбрать" },
+        { id:7, name:"Dessert Lab", avg:"380₽", time:"20мин", rating:4.8, img:"https://images.unsplash.com/photo-1578985545064-28e1e5ccb1c5?w=400&h=200&fit=crop", tags:"Особенное,Скидки и новинки" }
+    ];
+    let cart = [], activeCategory = "all", searchQuery = "";
+    function getPrice(str) { return parseInt(str.replace("₽","")); }
+    function renderRestaurants() {
+        const grid = document.getElementById("restoGrid");
+        let filtered = restaurants.filter(r => { let matchCat = activeCategory === "all" || r.tags.includes(activeCategory); let matchSearch = searchQuery === "" || r.name.toLowerCase().includes(searchQuery.toLowerCase()) || r.tags.toLowerCase().includes(searchQuery.toLowerCase()); return matchCat && matchSearch; });
+        if(filtered.length===0) { grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:48px;">😥 Ресторанов не найдено</div>`; return; }
+        grid.innerHTML = filtered.map(r => `<div class="card"><div class="card-img" style="background-image:url('${r.img}');"></div><div class="card-info"><div style="display:flex; justify-content:space-between;"><span class="card-title">${r.name}</span><span class="rating"><i class="fas fa-star"></i> ${r.rating}</span></div><div class="meta"><span><i class="far fa-clock"></i> ${r.time}</span><span><i class="fas fa-ruble-sign"></i> ${r.avg}</span></div><button class="btn-cart" data-id="${r.id}" data-name="${r.name}" data-price="${getPrice(r.avg)}">В корзину +</button></div></div>`).join('');
+        document.querySelectorAll('.btn-cart').forEach(btn => btn.addEventListener('click', (e) => { addToCart({ id: btn.dataset.id, name: btn.dataset.name, price: parseInt(btn.dataset.price) }); showToast(`✅ ${btn.dataset.name} добавлен в корзину`); }));
+    }
+    function addToCart(item) { let exist = cart.find(i => i.id == item.id); if(exist) exist.qty++; else cart.push({...item, qty:1}); updateCartUI(); }
+    function updateCartUI() {
+        const container = document.getElementById('cartItemsList'), totalSpan = document.getElementById('cartTotal'), badge = document.getElementById('cartQtyBadge');
+        if(cart.length===0) { container.innerHTML = `<div style="text-align:center; padding:20px;">Корзина пуста</div>`; totalSpan.innerText = "0 ₽"; badge.innerText = "0"; return; }
+        let total=0, count=0, html='';
+        cart.forEach((item, idx) => { let sum = item.price * item.qty; total += sum; count += item.qty; html += `<div style="display:flex; justify-content:space-between; margin-bottom:12px;"><div><strong>${item.name}</strong> x${item.qty}</div><div>${sum} ₽ <i class="fas fa-trash-alt" style="color:#FF6B2C; margin-left:8px; cursor:pointer;" data-idx="${idx}"></i></div></div>`; });
+        container.innerHTML = html; totalSpan.innerText = `${total} ₽`; badge.innerText = count;
+        document.querySelectorAll('.fa-trash-alt').forEach(icon => icon.addEventListener('click', (e) => { cart.splice(parseInt(icon.dataset.idx),1); updateCartUI(); showToast(`🗑 Товар удалён из корзины`); }));
+    }
+    document.querySelectorAll('.cat-item').forEach(cat => cat.addEventListener('click', function() { document.querySelectorAll('.cat-item').forEach(c=>c.classList.remove('active')); this.classList.add('active'); activeCategory = this.dataset.cat; renderRestaurants(); }));
+    document.getElementById('searchBtn').onclick = () => { searchQuery = document.getElementById('searchInput').value; renderRestaurants(); };
+    document.getElementById('searchInput').onkeyup = (e) => { if(e.key === 'Enter') { searchQuery = e.target.value; renderRestaurants(); } };
+    document.getElementById('addressBlock').onclick = () => { let a = prompt("Введите адрес:", document.getElementById('addressDisplay').innerText); if(a) { document.getElementById('addressDisplay').innerText = a; showToast(`📍 Адрес доставки изменён на ${a}`); } };
+    document.getElementById('loginBtn').onclick = () => { let name = prompt("Введите ваше имя для входа:"); if(name) showToast(`👋 Добро пожаловать, ${name}!`); };
+    document.getElementById('orderBtn').onclick = () => { if(cart.length===0) showToast("🛒 Корзина пуста, добавьте блюда"); else { showToast(`✅ Заказ оформлен! Доставка по адресу: ${document.getElementById('addressDisplay').innerText}`); cart = []; updateCartUI(); } };
+    document.getElementById('subscribeBtn').onclick = () => { let email = document.getElementById('subscribeEmail').value; let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; if(!email) showToast("❌ Введите email для подписки"); else if(!emailRegex.test(email)) showToast("❌ Введите корректный email (пример: name@domain.ru)"); else { showToast(`✅ ${email} — подписка оформлена! Будем присылать скидки`); document.getElementById('subscribeEmail').value = ''; } };
+    renderRestaurants(); updateCartUI();
+</script>
+</body>
+</html>
